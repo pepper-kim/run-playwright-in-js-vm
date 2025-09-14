@@ -1,3 +1,11 @@
+const { runPlaywrightFromString } = require('./dynamic-test-runner');
+
+/**
+ * 문자열로 받은 Playwright 테스트 코드를 실행하는 데모
+ */
+
+// 예제 테스트 코드 문자열
+const sampleTestCode = `
 import { test, expect } from '@playwright/test';
 
 test('네이버 메일 발송 테스트', async ({ page }) => {
@@ -47,3 +55,35 @@ test('네이버 메일 발송 테스트', async ({ page }) => {
   
   console.log('✅ 메일 발송이 완료되었습니다!');
 });
+
+`;
+
+async function demoStringExecution() {
+  try {
+    const result = await runPlaywrightFromString(
+      sampleTestCode,
+      {
+        headed: true,
+        workers: 1,
+      }
+    );
+    
+    return result;
+    
+  } catch (error) {
+    throw error;
+  }
+}
+
+async function main() {
+  try {
+    await demoStringExecution();
+  } catch (error) {
+    process.exit(1);
+  }
+}
+
+// 직접 실행 시
+if (require.main === module) {
+  main().catch(console.error);
+}
